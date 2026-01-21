@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tm-chat-frontend
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tm-chat-frontend
+  template:
+    metadata:
+      labels:
+        app: tm-chat-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: cbtest1230/tm-chat-frontend:1
+          ports:
+            - containerPort: 80

@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tm-chat-api
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tm-chat-api
+  template:
+    metadata:
+      labels:
+        app: tm-chat-api
+    spec:
+      containers:
+        - name: api
+          image: 205500198620.dkr.ecr.us-east-1.amazonaws.com/tm-chat-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-secret
+                  key: MONGO_URI
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
